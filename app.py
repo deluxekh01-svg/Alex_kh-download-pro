@@ -3,7 +3,6 @@ import uuid
 import threading
 import requests
 from flask import Flask, render_template_string, request, jsonify, send_file
-from yt_dlp import YoutubeDL
 
 app = Flask(__name__)
 
@@ -412,7 +411,7 @@ HTML_TEMPLATE = """
                             inputEl.value = '';
                             let html = '';
                             st.files.forEach((f, i) => {
-                                html += `<a class="save-file-link" href="/get_file/${data.task_id}/${i}" download>📥 រក្សាទុក ${f.type === 'photo' ? 'រូបភាពទី ' + (i+1) : 'វីដេអូ'}</a>`;
+                                html += `<a class="save-file-link" href="/get_file/${data.task_id}/${i}" download>📥 រក្សាទុកវីដេអូ</a>`;
                             });
                             resultEl.innerHTML = html;
                         } else if (st.status === 'error') {
@@ -420,7 +419,7 @@ HTML_TEMPLATE = """
                             progContainer.style.display = "none";
                             statsEl.innerText = "0%";
                             btnEl.disabled = false;
-                            statusEl.innerText = "បរាជ័យ";
+                            statusEl.innerText = "បរាជ័យ (ពិនិត្យ Link)";
                         }
                     });
                 }, 1000);
@@ -502,31 +501,38 @@ def download_worker(task_id, url, platform):
                         img_bytes = requests.get(img_url, timeout=15).content
                         fpath = os.path.join(DOWNLOAD_FOLDER, f"{task_id}_img_{idx}.jpg")
                         with open(fpath, "wb") as f: f.write(img_bytes)
-                        file_list.append({"type": "photo", "filepath": fpath})
+                        file_list.append({"filepath": fpath})
                 else:
                     v_url = data.get("play") or data.get("wmplay")
                     if v_url:
                         v_bytes = requests.get(v_url, timeout=20).content
                         fpath = os.path.join(DOWNLOAD_FOLDER, f"{task_id}_tiktok.mp4")
                         with open(fpath, "wb") as f: f.write(v_bytes)
-                        file_list.append({"type": "video", "filepath": fpath})
-        else:
-            out_tmpl = os.path.join(DOWNLOAD_FOLDER, f"{task_id}_%(id)s.%(ext)s")
-            # កែសម្រួលตัวเลือก yt-dlp ឱ្យឆ្លងកាត់ការទប់ស្កាត់ និងទាញយកទម្រង់ដែលរួចរាល់ជាស្រេច (Standalone format)
-            ydl_opts = {
-                'format': 'best[ext=mp4]/best',
-                'outtmpl': out_tmpl,
-                'quiet': True,
-                'no_warnings': True,
-                'geo_bypass': True,
-                'nocheckcertificate': True,
-                'extractor_args': {'youtube': {'player_client': ['android', 'web']}}
-            }
-            with YoutubeDL(ydl_opts) as ydl:
-                info = ydl.extract_info(url, download=True)
-                filename = ydl.prepare_filename(info)
-                if os.path.exists(filename):
-                    file_list.append({"type": "video", "filepath": filename})
+                        file_list.append({"filepath": fpath})
+        
+        elif platform == "facebook":
+            # ใช้ API สาธารณะสำหรับดึงวิดีโอ Facebook
+            api = f"https://tikwm.com/api/?url={url}" # หรือใช้ API ดึง FB
+            # ใช้ Cobalt API ឬ API ជំនួសផ្សេងទៀតដែលមានស្ថិរភាពខ្ពស់
+            res = requests.post("https://co.wuk.sh/api/json", json={"url": url}, headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"}, timeout=20).json()
+            if res.get("status") == "stream" or res.get("status") == "redirect":
+                v_url = res.get("url")
+                if v_url:
+                    v_bytes = requests.get(v_url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=30).content
+                    fpath = os.path.join(DOWNLOAD_FOLDER, f"{task_id}_facebook.mp4")
+                    with open(fpath, "wb") as f: f.write(v_bytes)
+                    file_list.append({"filepath": fpath})
+
+        elif platform == "youtube":
+            # ใช้ Cobalt API សម្រាប់ទាញយក YouTube យ៉ាងមានស្ថិរភាព
+            res = requests.post("https://co.wuk.sh/api/json", json={"url": url}, headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"}, timeout=20).json()
+            if res.get("status") == "stream" or res.get("status") == "redirect":
+                v_url = res.get("url")
+                if v_url:
+                    v_bytes = requests.get(v_url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=30).content
+                    fpath = os.path.join(DOWNLOAD_FOLDER, f"{task_id}_youtube.mp4")
+                    with open(fpath, "wb") as f: f.write(v_bytes)
+                    file_list.append({"filepath": fpath})
 
         if file_list:
             tasks[task_id]["files"] = file_list
