@@ -42,7 +42,7 @@ HTML_TEMPLATE = """
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 10px 6px;
+            padding: 8px 4px;
             position: relative;
         }
 
@@ -76,98 +76,99 @@ HTML_TEMPLATE = """
             inset: 0;
             pointer-events: none;
             z-index: 999;
-            border: 3px solid transparent;
+            border: 2px solid transparent;
             background: linear-gradient(90deg, #ff0055, #00ffff, #00ff66, #8b5cf6, #ff0055) border-box;
             -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
-            box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.65);
+            box-shadow: inset 0 0 12px rgba(0, 255, 255, 0.65);
             animation: rgbHue 4s linear infinite;
         }
 
         .settings-bar {
             position: fixed;
-            top: 8px;
-            right: 10px;
+            top: 6px;
+            right: 8px;
             display: flex;
-            gap: 5px;
+            gap: 4px;
             z-index: 50;
         }
 
         .setting-btn {
-            background: rgba(15, 23, 42, 0.5);
+            background: rgba(15, 23, 42, 0.6);
             backdrop-filter: blur(6px);
             color: white;
-            border: 1.5px solid #00ffff;
-            box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+            border: 1px solid #00ffff;
+            box-shadow: 0 0 6px rgba(0, 255, 255, 0.4);
             animation: rgbHue 5s linear infinite;
-            padding: 4px 8px;
-            border-radius: 8px;
-            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 6px;
+            font-size: 9px;
             font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 3px;
+            gap: 2px;
         }
 
         .reset-btn {
             border-color: #ff0055;
-            box-shadow: 0 0 8px rgba(255, 0, 85, 0.4);
+            box-shadow: 0 0 6px rgba(255, 0, 85, 0.4);
         }
 
         .header {
             text-align: center;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
             z-index: 10;
         }
 
         .header h1 {
-            font-size: clamp(15px, 2.5vw, 26px);
+            font-size: clamp(13px, 2.2vw, 22px);
             font-weight: 700;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
             margin-bottom: 2px;
         }
 
         .header p {
-            font-size: clamp(9px, 1.5vw, 12px);
+            font-size: clamp(8px, 1.2vw, 11px);
             color: #cbd5e1;
             background: rgba(0, 0, 0, 0.4);
-            padding: 2px 10px;
-            border-radius: 12px;
+            padding: 2px 8px;
+            border-radius: 10px;
             display: inline-block;
             border: 1px solid rgba(255, 255, 255, 0.15);
         }
 
-        /* បង្ខំឱ្យតម្រៀបជួរដេកផ្ដេក ៣ ស្មើគ្នាជានិច្ច (Landscape ដូចហ្គេម) */
+        /* កែសម្រួល grid ឱ្យតូចល្មមដាក់ត្រូវ 3 ប្រអប់ពេញទូរស័ព្ទដោយមិនហៀរចេញ */
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 5px;
             width: 100%;
-            max-width: 1200px;
+            max-width: 1000px;
             z-index: 10;
+            padding: 0 4px;
         }
 
         .glass-card {
             position: relative;
-            background: rgba(15, 23, 42, 0.28);
+            background: rgba(15, 23, 42, 0.35);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
-            border-radius: 12px;
-            padding: 10px 8px;
+            border-radius: 10px;
+            padding: 8px 5px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
         }
 
         .glass-card::before {
             content: "";
             position: absolute;
             inset: 0;
-            border-radius: 12px;
-            padding: 1.5px;
+            border-radius: 10px;
+            padding: 1px;
             background: linear-gradient(135deg, #00ffff, #ff0055, #00ff66, #3b82f6, #00ffff);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
@@ -180,21 +181,21 @@ HTML_TEMPLATE = """
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            font-size: clamp(11px, 1.8vw, 16px);
+            gap: 3px;
+            font-size: clamp(10px, 1.5vw, 14px);
             font-weight: 700;
-            margin-bottom: 8px;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+            margin-bottom: 6px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
         }
 
         .icon-badge {
-            width: 20px;
-            height: 20px;
+            width: 16px;
+            height: 16px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 10px;
+            font-size: 9px;
             font-weight: bold;
             flex-shrink: 0;
         }
@@ -206,29 +207,29 @@ HTML_TEMPLATE = """
         .input-group {
             display: flex;
             width: 100%;
-            gap: 3px;
-            margin-bottom: 6px;
+            gap: 2px;
+            margin-bottom: 4px;
         }
 
         .input-group input {
             flex: 1;
             min-width: 0;
-            padding: 6px 8px;
-            border-radius: 6px;
-            background: rgba(0, 0, 0, 0.45);
+            padding: 4px 5px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.5);
             border: 1px solid rgba(255, 255, 255, 0.3);
             color: white;
-            font-size: clamp(9px, 1.2vw, 12px);
+            font-size: clamp(8px, 1.1vw, 11px);
             outline: none;
         }
 
         .paste-btn {
-            padding: 0 8px;
-            border-radius: 6px;
+            padding: 0 5px;
+            border-radius: 4px;
             background: rgba(255, 255, 255, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.4);
             color: white;
-            font-size: clamp(9px, 1.1vw, 11px);
+            font-size: clamp(8px, 1vw, 10px);
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
@@ -236,14 +237,14 @@ HTML_TEMPLATE = """
 
         .dl-btn {
             width: 100%;
-            padding: 7px 2px;
-            border-radius: 6px;
+            padding: 5px 2px;
+            border-radius: 4px;
             border: none;
             color: white;
-            font-size: clamp(10px, 1.3vw, 13px);
+            font-size: clamp(9px, 1.2vw, 12px);
             font-weight: 700;
             cursor: pointer;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -257,10 +258,10 @@ HTML_TEMPLATE = """
         .progress-container {
             width: 100%;
             background: rgba(0, 0, 0, 0.4);
-            border-radius: 4px;
+            border-radius: 3px;
             overflow: hidden;
-            height: 5px;
-            margin-bottom: 4px;
+            height: 4px;
+            margin-bottom: 3px;
             display: none;
         }
 
@@ -275,30 +276,30 @@ HTML_TEMPLATE = """
             display: flex;
             justify-content: space-between;
             width: 100%;
-            font-size: clamp(8px, 1vw, 10px);
+            font-size: clamp(7px, 0.9vw, 9px);
             color: #cbd5e1;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         .result-box {
             width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 3px;
-            max-height: 90px;
+            gap: 2px;
+            max-height: 75px;
             overflow-y: auto;
         }
 
         .save-file-link {
             display: block;
             width: 100%;
-            padding: 5px 2px;
-            border-radius: 5px;
+            padding: 4px 2px;
+            border-radius: 4px;
             background: rgba(16, 185, 129, 0.45);
             border: 1px solid #10b981;
             color: white;
             text-decoration: none;
-            font-size: clamp(9px, 1.1vw, 11px);
+            font-size: clamp(8px, 1vw, 10px);
             font-weight: 600;
             text-align: center;
         }
