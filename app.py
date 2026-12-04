@@ -139,7 +139,7 @@ HTML_TEMPLATE = """
             border: 1px solid rgba(255, 255, 255, 0.15);
         }
 
-        /* បង្ខំឱ្យតម្រៀបជួរដេកផ្ដេក ៣ ស្មើគ្នាជានិច្ច (ដូចហ្គេម Landscape) */
+        /* បង្ខំឱ្យតម្រៀបជួរដេកផ្ដេក ៣ ស្មើគ្នាជានិច្ច (Landscape ដូចហ្គេម) */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -307,7 +307,7 @@ HTML_TEMPLATE = """
 <body>
 
     <img id="bgImage" class="bg-media" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1920&auto=format&fit=crop" alt="Background">
-    <video id="bgVideo" class="bg-media" autoplay loop muted playsinline style="display: none;"></video>
+    <video id="bgVideo" class="bg-media" autoplay loop muted playsinline webkit-playsinline style="display: none;"></video>
     <div class="bg-overlay"></div>
     <div class="rgb-screen-frame"></div>
 
@@ -365,7 +365,7 @@ HTML_TEMPLATE = """
 
     <script>
         async function pasteLink(id) {
-            try { document.getElementById(id).value = await navigator.clipboard.readText(); } catch (e) { alert("សូមចុចសង្កត់ប្រអប់ Paste ដោយដៃ"); }
+            try { document.getElementById(id).value = await navigator.clipboard.readText(); } catch (e) { alert("សូមចុចសង្កົດប្រអប់ Paste ដោយដៃ"); }
         }
 
         function downloadMedia(platform) {
@@ -447,9 +447,15 @@ HTML_TEMPLATE = """
             const url = URL.createObjectURL(file);
             const img = document.getElementById("bgImage"), vid = document.getElementById("bgVideo");
             if (file.type.startsWith("video")) {
-                img.style.display = "none"; vid.src = url; vid.style.display = "block"; vid.play();
+                img.style.display = "none"; 
+                vid.src = url; 
+                vid.style.display = "block"; 
+                vid.play().catch(() => {});
             } else {
-                vid.pause(); vid.style.display = "none"; img.src = url; img.style.display = "block";
+                vid.pause(); 
+                vid.style.display = "none"; 
+                img.src = url; 
+                img.style.display = "block";
             }
             document.getElementById("resetBgBtn").style.display = "flex";
         }
@@ -461,8 +467,10 @@ HTML_TEMPLATE = """
             } catch(e){}
         });
         async function resetBackground() {
-            document.getElementById("bgVideo").pause();
-            document.getElementById("bgVideo").style.display = "none";
+            const vid = document.getElementById("bgVideo");
+            vid.pause();
+            vid.style.display = "none";
+            vid.src = "";
             document.getElementById("bgImage").src = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1920&auto=format&fit=crop";
             document.getElementById("bgImage").style.display = "block";
             document.getElementById("resetBgBtn").style.display = "none";
