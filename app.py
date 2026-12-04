@@ -40,9 +40,8 @@ HTML_TEMPLATE = """
         body {
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            padding: 6px 2px;
+            padding: 16px 14px 40px 14px;
             position: relative;
         }
 
@@ -76,99 +75,106 @@ HTML_TEMPLATE = """
             inset: 0;
             pointer-events: none;
             z-index: 999;
-            border: 2px solid transparent;
+            border: 3px solid transparent;
             background: linear-gradient(90deg, #ff0055, #00ffff, #00ff66, #8b5cf6, #ff0055) border-box;
             -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
-            box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.6);
+            box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.6);
             animation: rgbHue 4s linear infinite;
         }
 
         .settings-bar {
             position: fixed;
-            top: 4px;
-            right: 6px;
+            top: 10px;
+            right: 14px;
             display: flex;
-            gap: 3px;
+            gap: 6px;
             z-index: 50;
         }
 
         .setting-btn {
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(4px);
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(6px);
             color: white;
-            border: 1px solid #00ffff;
-            box-shadow: 0 0 5px rgba(0, 255, 255, 0.4);
+            border: 1.5px solid #00ffff;
+            box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
             animation: rgbHue 5s linear infinite;
-            padding: 2px 5px;
-            border-radius: 4px;
-            font-size: 8px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 11px;
             font-weight: 600;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 2px;
+            gap: 4px;
         }
 
         .reset-btn {
             border-color: #ff0055;
-            box-shadow: 0 0 5px rgba(255, 0, 85, 0.4);
+            box-shadow: 0 0 8px rgba(255, 0, 85, 0.4);
         }
 
         .header {
             text-align: center;
-            margin-bottom: 4px;
+            margin: 15px 0 20px 0;
             z-index: 10;
         }
 
         .header h1 {
-            font-size: clamp(11px, 2vw, 20px);
+            font-size: 26px;
             font-weight: 700;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
-            margin-bottom: 1px;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);
+            margin-bottom: 6px;
         }
 
         .header p {
-            font-size: clamp(7px, 1vw, 10px);
+            font-size: 13px;
             color: #cbd5e1;
-            background: rgba(0, 0, 0, 0.4);
-            padding: 1px 6px;
-            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 14px;
+            border-radius: 15px;
             display: inline-block;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
-        /* ຈັດតម្រៀបកាតទាំង 3 ឱ្យសមល្មម មិនបាំង មិនហៀរចេញក្រៅ */
+        /* ຈັດតម្រៀបកាតទាំង 3 ឱ្យធំទូលាយ មិនតូច មិនបាំង (Responsive Grid) */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 3px;
+            gap: 16px;
             width: 100%;
-            max-width: 980px;
+            max-width: 1150px;
             z-index: 10;
-            padding: 0 2px;
+        }
+
+        @media (max-width: 850px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+                gap: 14px;
+            }
         }
 
         .glass-card {
             position: relative;
-            background: rgba(15, 23, 42, 0.4);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border-radius: 8px;
-            padding: 6px 3px;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 16px;
+            padding: 20px 16px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
         }
 
         .glass-card::before {
             content: "";
             position: absolute;
             inset: 0;
-            border-radius: 8px;
-            padding: 1px;
+            border-radius: 16px;
+            padding: 2px;
             background: linear-gradient(135deg, #00ffff, #ff0055, #00ff66, #3b82f6, #00ffff);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
@@ -181,55 +187,55 @@ HTML_TEMPLATE = """
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 2px;
-            font-size: clamp(9px, 1.3vw, 13px);
+            gap: 8px;
+            font-size: 18px;
             font-weight: 700;
-            margin-bottom: 4px;
-            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+            margin-bottom: 14px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
         }
 
         .icon-badge {
-            width: 14px;
-            height: 14px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 8px;
+            font-size: 14px;
             font-weight: bold;
             flex-shrink: 0;
         }
 
-        .tt-icon { background: #000; border: 1px solid #00ffff; color: #00ffff; }
+        .tt-icon { background: #000; border: 1.5px solid #00ffff; color: #00ffff; }
         .fb-icon { background: #1877f2; color: white; }
         .yt-icon { background: #ff0000; color: white; }
 
         .input-group {
             display: flex;
             width: 100%;
-            gap: 2px;
-            margin-bottom: 3px;
+            gap: 6px;
+            margin-bottom: 12px;
         }
 
         .input-group input {
             flex: 1;
             min-width: 0;
-            padding: 3px 4px;
-            border-radius: 4px;
-            background: rgba(0, 0, 0, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.35);
             color: white;
-            font-size: clamp(7px, 1vw, 10px);
+            font-size: 13px;
             outline: none;
         }
 
         .paste-btn {
-            padding: 0 4px;
-            border-radius: 4px;
+            padding: 0 12px;
+            border-radius: 8px;
             background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.45);
             color: white;
-            font-size: clamp(7px, 0.9vw, 9px);
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
@@ -237,17 +243,14 @@ HTML_TEMPLATE = """
 
         .dl-btn {
             width: 100%;
-            padding: 4px 1px;
-            border-radius: 4px;
+            padding: 11px;
+            border-radius: 8px;
             border: none;
             color: white;
-            font-size: clamp(8px, 1.1vw, 11px);
+            font-size: 14px;
             font-weight: 700;
             cursor: pointer;
-            margin-bottom: 3px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            margin-bottom: 10px;
         }
 
         .btn-tiktok { background: linear-gradient(135deg, #06b6d4, #8b5cf6); }
@@ -258,10 +261,10 @@ HTML_TEMPLATE = """
         .progress-container {
             width: 100%;
             background: rgba(0, 0, 0, 0.4);
-            border-radius: 2px;
+            border-radius: 4px;
             overflow: hidden;
-            height: 3px;
-            margin-bottom: 2px;
+            height: 6px;
+            margin-bottom: 6px;
             display: none;
         }
 
@@ -276,30 +279,30 @@ HTML_TEMPLATE = """
             display: flex;
             justify-content: space-between;
             width: 100%;
-            font-size: clamp(6px, 0.8vw, 8px);
+            font-size: 11px;
             color: #cbd5e1;
-            margin-bottom: 2px;
+            margin-bottom: 6px;
         }
 
         .result-box {
             width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 2px;
-            max-height: 60px;
+            gap: 6px;
+            max-height: 110px;
             overflow-y: auto;
         }
 
         .save-file-link {
             display: block;
             width: 100%;
-            padding: 3px 2px;
-            border-radius: 3px;
-            background: rgba(16, 185, 129, 0.5);
+            padding: 8px;
+            border-radius: 6px;
+            background: rgba(16, 185, 129, 0.55);
             border: 1px solid #10b981;
             color: white;
             text-decoration: none;
-            font-size: clamp(7px, 0.9vw, 9px);
+            font-size: 12px;
             font-weight: 600;
             text-align: center;
         }
@@ -328,10 +331,10 @@ HTML_TEMPLATE = """
         <div class="glass-card">
             <div class="platform-title"><span class="icon-badge tt-icon">♪</span><span>TikTok</span></div>
             <div class="input-group">
-                <input type="text" id="url-tiktok" placeholder="Link...">
+                <input type="text" id="url-tiktok" placeholder="បិទភ្ជាប់ Link TikTok...">
                 <button class="paste-btn" onclick="pasteLink('url-tiktok')">Past</button>
             </div>
-            <button class="dl-btn btn-tiktok" id="btn-tiktok" onclick="downloadMedia('tiktok')">ទាញយក</button>
+            <button class="dl-btn btn-tiktok" id="btn-tiktok" onclick="downloadMedia('tiktok')">ទាញយក TikTok</button>
             <div class="progress-container" id="prog-container-tiktok"><div class="progress-bar" id="prog-bar-tiktok"></div></div>
             <div class="status-row"><span id="status-tiktok">រង់ចាំ</span><span id="stats-tiktok">0%</span></div>
             <div class="result-box" id="result-tiktok"></div>
@@ -341,10 +344,10 @@ HTML_TEMPLATE = """
         <div class="glass-card">
             <div class="platform-title"><span class="icon-badge fb-icon">f</span><span>Facebook</span></div>
             <div class="input-group">
-                <input type="text" id="url-facebook" placeholder="Link...">
+                <input type="text" id="url-facebook" placeholder="បិទភ្ជាប់ Link Facebook...">
                 <button class="paste-btn" onclick="pasteLink('url-facebook')">Past</button>
             </div>
-            <button class="dl-btn btn-facebook" id="btn-facebook" onclick="downloadMedia('facebook')">ទាញយក</button>
+            <button class="dl-btn btn-facebook" id="btn-facebook" onclick="downloadMedia('facebook')">ទាញយក Facebook</button>
             <div class="progress-container" id="prog-container-facebook"><div class="progress-bar" id="prog-bar-facebook"></div></div>
             <div class="status-row"><span id="status-facebook">រង់ចាំ</span><span id="stats-facebook">0%</span></div>
             <div class="result-box" id="result-facebook"></div>
@@ -354,10 +357,10 @@ HTML_TEMPLATE = """
         <div class="glass-card">
             <div class="platform-title"><span class="icon-badge yt-icon">▶</span><span>YouTube</span></div>
             <div class="input-group">
-                <input type="text" id="url-youtube" placeholder="Link...">
+                <input type="text" id="url-youtube" placeholder="Link YouTube...">
                 <button class="paste-btn" onclick="pasteLink('url-youtube')">Past</button>
             </div>
-            <button class="dl-btn btn-youtube" id="btn-youtube" onclick="downloadMedia('youtube')">ទាញយក</button>
+            <button class="dl-btn btn-youtube" id="btn-youtube" onclick="downloadMedia('youtube')">ទាញយក YouTube</button>
             <div class="progress-container" id="prog-container-youtube"><div class="progress-bar" id="prog-bar-youtube"></div></div>
             <div class="status-row"><span id="status-youtube">រង់ចាំ</span><span id="stats-youtube">0%</span></div>
             <div class="result-box" id="result-youtube"></div>
@@ -385,7 +388,7 @@ HTML_TEMPLATE = """
             resultEl.innerHTML = '';
             progContainer.style.display = "block";
             progBar.style.width = "25%";
-            statusEl.innerText = "ទាញ...";
+            statusEl.innerText = "កំពុងទាញយក...";
             statsEl.innerText = "25%";
 
             fetch('/start_download', {
@@ -409,7 +412,7 @@ HTML_TEMPLATE = """
                             inputEl.value = '';
                             let html = '';
                             st.files.forEach((f, i) => {
-                                html += `<a class="save-file-link" href="/get_file/${data.task_id}/${i}" download>📥 ${f.type === 'photo' ? 'រូប ' + (i+1) : 'វីដេអូ'}</a>`;
+                                html += `<a class="save-file-link" href="/get_file/${data.task_id}/${i}" download>📥 រក្សាទុក ${f.type === 'photo' ? 'រូបភាពទី ' + (i+1) : 'វីដេអូ'}</a>`;
                             });
                             resultEl.innerHTML = html;
                         } else if (st.status === 'error') {
@@ -485,7 +488,7 @@ HTML_TEMPLATE = """
 
 def download_worker(task_id, url, platform):
     try:
-        tasks[task_id]["message"] = "ទាញ..."
+        tasks[task_id]["message"] = "កំពុងទាញយក..."
         tasks[task_id]["status"] = "downloading"
         file_list = []
 
@@ -525,7 +528,7 @@ def download_worker(task_id, url, platform):
         if file_list:
             tasks[task_id]["files"] = file_list
             tasks[task_id]["status"] = "done"
-            tasks[task_id]["message"] = "រួចរាល់!"
+            tasks[task_id]["message"] = "ទាញយកជោគជ័យ!"
         else:
             raise Exception("No files")
     except Exception:
