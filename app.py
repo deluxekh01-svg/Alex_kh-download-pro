@@ -512,14 +512,15 @@ def download_worker(task_id, url, platform):
                         file_list.append({"type": "video", "filepath": fpath})
         else:
             out_tmpl = os.path.join(DOWNLOAD_FOLDER, f"{task_id}_%(id)s.%(ext)s")
-            # កែសម្រួល format ឱ្យទាញយកវីដេអូដែលមានស្រាប់ជាស្រេច (Combined format) ដោយមិនបាច់ត្រូវការ ffmpeg មកច្របាច់បញ្ចូលគ្នា
+            # កែសម្រួលตัวเลือก yt-dlp ឱ្យឆ្លងកាត់ការទប់ស្កាត់ និងទាញយកទម្រង់ដែលរួចរាល់ជាស្រេច (Standalone format)
             ydl_opts = {
-                'format': 'best[ext=mp4]/best[height<=720]/best',
+                'format': 'best[ext=mp4]/best',
                 'outtmpl': out_tmpl,
                 'quiet': True,
                 'no_warnings': True,
                 'geo_bypass': True,
-                'socket_timeout': 30
+                'nocheckcertificate': True,
+                'extractor_args': {'youtube': {'player_client': ['android', 'web']}}
             }
             with YoutubeDL(ydl_opts) as ydl:
                 info = ydl.extract_info(url, download=True)
