@@ -42,7 +42,7 @@ HTML_TEMPLATE = """
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 16px 12px;
+            padding: 10px 6px;
             position: relative;
         }
 
@@ -61,7 +61,7 @@ HTML_TEMPLATE = """
         .bg-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(5, 8, 18, 0.25);
+            background: rgba(5, 8, 18, 0.3);
             z-index: 1;
             pointer-events: none;
         }
@@ -87,90 +87,86 @@ HTML_TEMPLATE = """
 
         .settings-bar {
             position: fixed;
-            top: 10px;
-            right: 12px;
+            top: 8px;
+            right: 10px;
             display: flex;
-            gap: 6px;
+            gap: 5px;
             z-index: 50;
         }
 
         .setting-btn {
-            background: rgba(15, 23, 42, 0.45);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(6px);
             color: white;
             border: 1.5px solid #00ffff;
-            box-shadow: 0 0 10px rgba(0, 255, 255, 0.45);
+            box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
             animation: rgbHue 5s linear infinite;
-            padding: 6px 10px;
-            border-radius: 10px;
-            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 10px;
             font-weight: 600;
             cursor: pointer;
-            transition: 0.25s;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
         }
 
         .reset-btn {
             border-color: #ff0055;
-            box-shadow: 0 0 8px rgba(255, 0, 85, 0.45);
+            box-shadow: 0 0 8px rgba(255, 0, 85, 0.4);
         }
 
         .header {
             text-align: center;
-            margin-bottom: 18px;
+            margin-bottom: 10px;
             z-index: 10;
         }
 
         .header h1 {
-            font-size: clamp(18px, 3.5vw, 30px);
+            font-size: clamp(15px, 2.5vw, 26px);
             font-weight: 700;
-            letter-spacing: 0.5px;
-            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
-            margin-bottom: 4px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+            margin-bottom: 2px;
         }
 
         .header p {
-            font-size: clamp(10px, 1.8vw, 13px);
-            color: #e2e8f0;
+            font-size: clamp(9px, 1.5vw, 12px);
+            color: #cbd5e1;
             background: rgba(0, 0, 0, 0.4);
-            padding: 4px 12px;
-            border-radius: 20px;
+            padding: 2px 10px;
+            border-radius: 12px;
             display: inline-block;
-            backdrop-filter: blur(6px);
             border: 1px solid rgba(255, 255, 255, 0.15);
         }
 
-        /* បង្ខំឱ្យបង្ហាញ 3 ជួរដេកស្មើគ្នាគ្រប់ឧបករណ៍ (ទាំងទូរស័ព្ទ និងកុំព្យូទ័រ) */
+        /* បង្ខំឱ្យតម្រៀបជួរដេកផ្ដេក ៣ ស្មើគ្នាជានិច្ច (ដូចហ្គេម Landscape) */
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(8px, 2vw, 22px);
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
             width: 100%;
-            max-width: 1180px;
+            max-width: 1200px;
             z-index: 10;
         }
 
         .glass-card {
             position: relative;
-            background: rgba(15, 23, 42, 0.22);
+            background: rgba(15, 23, 42, 0.28);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
-            border-radius: clamp(12px, 2vw, 20px);
-            padding: clamp(12px, 2.2vw, 24px) clamp(8px, 1.8vw, 20px);
+            border-radius: 12px;
+            padding: 10px 8px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
         }
 
         .glass-card::before {
             content: "";
             position: absolute;
             inset: 0;
-            border-radius: clamp(12px, 2vw, 20px);
+            border-radius: 12px;
             padding: 1.5px;
             background: linear-gradient(135deg, #00ffff, #ff0055, #00ff66, #3b82f6, #00ffff);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -184,55 +180,55 @@ HTML_TEMPLATE = """
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: clamp(4px, 1vw, 10px);
-            font-size: clamp(12px, 2.2vw, 20px);
+            gap: 4px;
+            font-size: clamp(11px, 1.8vw, 16px);
             font-weight: 700;
-            margin-bottom: clamp(10px, 1.8vw, 18px);
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+            margin-bottom: 8px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
         }
 
         .icon-badge {
-            width: clamp(22px, 3.2vw, 34px);
-            height: clamp(22px, 3.2vw, 34px);
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: clamp(11px, 1.6vw, 16px);
+            font-size: 10px;
             font-weight: bold;
             flex-shrink: 0;
         }
 
-        .tt-icon { background: #000; border: 1.5px solid #00ffff; color: #00ffff; }
+        .tt-icon { background: #000; border: 1px solid #00ffff; color: #00ffff; }
         .fb-icon { background: #1877f2; color: white; }
         .yt-icon { background: #ff0000; color: white; }
 
         .input-group {
             display: flex;
             width: 100%;
-            gap: 4px;
-            margin-bottom: clamp(8px, 1.4vw, 14px);
+            gap: 3px;
+            margin-bottom: 6px;
         }
 
         .input-group input {
             flex: 1;
             min-width: 0;
-            padding: clamp(6px, 1.1vw, 11px) clamp(6px, 1.2vw, 12px);
-            border-radius: 8px;
-            background: rgba(0, 0, 0, 0.4);
+            padding: 6px 8px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.45);
             border: 1px solid rgba(255, 255, 255, 0.3);
             color: white;
-            font-size: clamp(10px, 1.3vw, 13px);
+            font-size: clamp(9px, 1.2vw, 12px);
             outline: none;
         }
 
         .paste-btn {
-            padding: 0 clamp(6px, 1.4vw, 14px);
-            border-radius: 8px;
+            padding: 0 8px;
+            border-radius: 6px;
             background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.4);
             color: white;
-            font-size: clamp(9px, 1.2vw, 12px);
+            font-size: clamp(9px, 1.1vw, 11px);
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
@@ -240,14 +236,14 @@ HTML_TEMPLATE = """
 
         .dl-btn {
             width: 100%;
-            padding: clamp(7px, 1.2vw, 12px) 4px;
-            border-radius: 8px;
+            padding: 7px 2px;
+            border-radius: 6px;
             border: none;
             color: white;
-            font-size: clamp(10px, 1.4vw, 14px);
+            font-size: clamp(10px, 1.3vw, 13px);
             font-weight: 700;
             cursor: pointer;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -260,11 +256,11 @@ HTML_TEMPLATE = """
 
         .progress-container {
             width: 100%;
-            background: rgba(0, 0, 0, 0.35);
-            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 4px;
             overflow: hidden;
-            height: 6px;
-            margin-bottom: 5px;
+            height: 5px;
+            margin-bottom: 4px;
             display: none;
         }
 
@@ -279,31 +275,30 @@ HTML_TEMPLATE = """
             display: flex;
             justify-content: space-between;
             width: 100%;
-            font-size: clamp(8px, 1.1vw, 11px);
+            font-size: clamp(8px, 1vw, 10px);
             color: #cbd5e1;
-            margin-bottom: 6px;
-            gap: 2px;
+            margin-bottom: 4px;
         }
 
         .result-box {
             width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 4px;
-            max-height: 110px;
+            gap: 3px;
+            max-height: 90px;
             overflow-y: auto;
         }
 
         .save-file-link {
             display: block;
             width: 100%;
-            padding: 6px 4px;
-            border-radius: 6px;
+            padding: 5px 2px;
+            border-radius: 5px;
             background: rgba(16, 185, 129, 0.45);
             border: 1px solid #10b981;
             color: white;
             text-decoration: none;
-            font-size: clamp(9px, 1.2vw, 12px);
+            font-size: clamp(9px, 1.1vw, 11px);
             font-weight: 600;
             text-align: center;
         }
@@ -317,14 +312,14 @@ HTML_TEMPLATE = """
     <div class="rgb-screen-frame"></div>
 
     <div class="settings-bar">
-        <button class="setting-btn" onclick="document.getElementById('bgInput').click()">⚙️ ប្ដូរ BG</button>
-        <button class="setting-btn reset-btn" id="resetBgBtn" onclick="resetBackground()" style="display: none;">🔄 ដើមវិញ</button>
+        <button class="setting-btn" onclick="document.getElementById('bgInput').click()">⚙️ BG</button>
+        <button class="setting-btn reset-btn" id="resetBgBtn" onclick="resetBackground()" style="display: none;">🔄 ដើម</button>
         <input type="file" id="bgInput" accept="image/*, video/*" onchange="handleBgUpload(event)">
     </div>
 
     <div class="header">
         <h1>Alex_KH Download pro</h1>
-        <p>ទាញយកវីដេអូ និងរូបភាពពី TikTok • Facebook • YouTube</p>
+        <p>TikTok • Facebook • YouTube</p>
     </div>
 
     <div class="cards-grid">
@@ -332,10 +327,10 @@ HTML_TEMPLATE = """
         <div class="glass-card">
             <div class="platform-title"><span class="icon-badge tt-icon">♪</span><span>TikTok</span></div>
             <div class="input-group">
-                <input type="text" id="url-tiktok" placeholder="Link TikTok...">
+                <input type="text" id="url-tiktok" placeholder="Link...">
                 <button class="paste-btn" onclick="pasteLink('url-tiktok')">Past</button>
             </div>
-            <button class="dl-btn btn-tiktok" id="btn-tiktok" onclick="downloadMedia('tiktok')">ទាញយក TikTok</button>
+            <button class="dl-btn btn-tiktok" id="btn-tiktok" onclick="downloadMedia('tiktok')">ទាញយក</button>
             <div class="progress-container" id="prog-container-tiktok"><div class="progress-bar" id="prog-bar-tiktok"></div></div>
             <div class="status-row"><span id="status-tiktok">រង់ចាំ</span><span id="stats-tiktok">0%</span></div>
             <div class="result-box" id="result-tiktok"></div>
@@ -345,10 +340,10 @@ HTML_TEMPLATE = """
         <div class="glass-card">
             <div class="platform-title"><span class="icon-badge fb-icon">f</span><span>Facebook</span></div>
             <div class="input-group">
-                <input type="text" id="url-facebook" placeholder="Link FB...">
+                <input type="text" id="url-facebook" placeholder="Link...">
                 <button class="paste-btn" onclick="pasteLink('url-facebook')">Past</button>
             </div>
-            <button class="dl-btn btn-facebook" id="btn-facebook" onclick="downloadMedia('facebook')">ទាញយក FB</button>
+            <button class="dl-btn btn-facebook" id="btn-facebook" onclick="downloadMedia('facebook')">ទាញយក</button>
             <div class="progress-container" id="prog-container-facebook"><div class="progress-bar" id="prog-bar-facebook"></div></div>
             <div class="status-row"><span id="status-facebook">រង់ចាំ</span><span id="stats-facebook">0%</span></div>
             <div class="result-box" id="result-facebook"></div>
@@ -358,10 +353,10 @@ HTML_TEMPLATE = """
         <div class="glass-card">
             <div class="platform-title"><span class="icon-badge yt-icon">▶</span><span>YouTube</span></div>
             <div class="input-group">
-                <input type="text" id="url-youtube" placeholder="Link YT...">
+                <input type="text" id="url-youtube" placeholder="Link...">
                 <button class="paste-btn" onclick="pasteLink('url-youtube')">Past</button>
             </div>
-            <button class="dl-btn btn-youtube" id="btn-youtube" onclick="downloadMedia('youtube')">ទាញយក YT</button>
+            <button class="dl-btn btn-youtube" id="btn-youtube" onclick="downloadMedia('youtube')">ទាញយក</button>
             <div class="progress-container" id="prog-container-youtube"><div class="progress-bar" id="prog-bar-youtube"></div></div>
             <div class="status-row"><span id="status-youtube">រង់ចាំ</span><span id="stats-youtube">0%</span></div>
             <div class="result-box" id="result-youtube"></div>
@@ -389,7 +384,7 @@ HTML_TEMPLATE = """
             resultEl.innerHTML = '';
             progContainer.style.display = "block";
             progBar.style.width = "25%";
-            statusEl.innerText = "កំពុងទាញ...";
+            statusEl.innerText = "ទាញ...";
             statsEl.innerText = "25%";
 
             fetch('/start_download', {
@@ -413,7 +408,7 @@ HTML_TEMPLATE = """
                             inputEl.value = '';
                             let html = '';
                             st.files.forEach((f, i) => {
-                                html += `<a class="save-file-link" href="/get_file/${data.task_id}/${i}" download>📥 រក្សាទុក ${f.type === 'photo' ? 'រូប ' + (i+1) : 'វីដេអូ'}</a>`;
+                                html += `<a class="save-file-link" href="/get_file/${data.task_id}/${i}" download>📥 ${f.type === 'photo' ? 'រូប ' + (i+1) : 'វីដេអូ'}</a>`;
                             });
                             resultEl.innerHTML = html;
                         } else if (st.status === 'error') {
@@ -481,7 +476,7 @@ HTML_TEMPLATE = """
 
 def download_worker(task_id, url, platform):
     try:
-        tasks[task_id]["message"] = "កំពុងទាញ..."
+        tasks[task_id]["message"] = "ទាញ..."
         tasks[task_id]["status"] = "downloading"
         file_list = []
 
