@@ -42,7 +42,7 @@ HTML_TEMPLATE = """
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 8px 4px;
+            padding: 6px 2px;
             position: relative;
         }
 
@@ -61,7 +61,7 @@ HTML_TEMPLATE = """
         .bg-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(5, 8, 18, 0.3);
+            background: rgba(5, 8, 18, 0.35);
             z-index: 1;
             pointer-events: none;
         }
@@ -81,29 +81,29 @@ HTML_TEMPLATE = """
             -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
-            box-shadow: inset 0 0 12px rgba(0, 255, 255, 0.65);
+            box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.6);
             animation: rgbHue 4s linear infinite;
         }
 
         .settings-bar {
             position: fixed;
-            top: 6px;
-            right: 8px;
+            top: 4px;
+            right: 6px;
             display: flex;
-            gap: 4px;
+            gap: 3px;
             z-index: 50;
         }
 
         .setting-btn {
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(6px);
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
             color: white;
             border: 1px solid #00ffff;
-            box-shadow: 0 0 6px rgba(0, 255, 255, 0.4);
+            box-shadow: 0 0 5px rgba(0, 255, 255, 0.4);
             animation: rgbHue 5s linear infinite;
-            padding: 3px 6px;
-            border-radius: 6px;
-            font-size: 9px;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 8px;
             font-weight: 600;
             cursor: pointer;
             display: flex;
@@ -113,61 +113,61 @@ HTML_TEMPLATE = """
 
         .reset-btn {
             border-color: #ff0055;
-            box-shadow: 0 0 6px rgba(255, 0, 85, 0.4);
+            box-shadow: 0 0 5px rgba(255, 0, 85, 0.4);
         }
 
         .header {
             text-align: center;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
             z-index: 10;
         }
 
         .header h1 {
-            font-size: clamp(13px, 2.2vw, 22px);
+            font-size: clamp(11px, 2vw, 20px);
             font-weight: 700;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
-            margin-bottom: 2px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+            margin-bottom: 1px;
         }
 
         .header p {
-            font-size: clamp(8px, 1.2vw, 11px);
+            font-size: clamp(7px, 1vw, 10px);
             color: #cbd5e1;
             background: rgba(0, 0, 0, 0.4);
-            padding: 2px 8px;
-            border-radius: 10px;
+            padding: 1px 6px;
+            border-radius: 8px;
             display: inline-block;
             border: 1px solid rgba(255, 255, 255, 0.15);
         }
 
-        /* កែសម្រួល grid ឱ្យតូចល្មមដាក់ត្រូវ 3 ប្រអប់ពេញទូរស័ព្ទដោយមិនហៀរចេញ */
+        /* ຈັດតម្រៀបកាតទាំង 3 ឱ្យសមល្មម មិនបាំង មិនហៀរចេញក្រៅ */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 5px;
+            gap: 3px;
             width: 100%;
-            max-width: 1000px;
+            max-width: 980px;
             z-index: 10;
-            padding: 0 4px;
+            padding: 0 2px;
         }
 
         .glass-card {
             position: relative;
-            background: rgba(15, 23, 42, 0.35);
+            background: rgba(15, 23, 42, 0.4);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
-            border-radius: 10px;
-            padding: 8px 5px;
+            border-radius: 8px;
+            padding: 6px 3px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
         }
 
         .glass-card::before {
             content: "";
             position: absolute;
             inset: 0;
-            border-radius: 10px;
+            border-radius: 8px;
             padding: 1px;
             background: linear-gradient(135deg, #00ffff, #ff0055, #00ff66, #3b82f6, #00ffff);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -181,21 +181,21 @@ HTML_TEMPLATE = """
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 3px;
-            font-size: clamp(10px, 1.5vw, 14px);
+            gap: 2px;
+            font-size: clamp(9px, 1.3vw, 13px);
             font-weight: 700;
-            margin-bottom: 6px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+            margin-bottom: 4px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
         }
 
         .icon-badge {
-            width: 16px;
-            height: 16px;
+            width: 14px;
+            height: 14px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 9px;
+            font-size: 8px;
             font-weight: bold;
             flex-shrink: 0;
         }
@@ -208,28 +208,28 @@ HTML_TEMPLATE = """
             display: flex;
             width: 100%;
             gap: 2px;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         .input-group input {
             flex: 1;
             min-width: 0;
-            padding: 4px 5px;
+            padding: 3px 4px;
             border-radius: 4px;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.55);
             border: 1px solid rgba(255, 255, 255, 0.3);
             color: white;
-            font-size: clamp(8px, 1.1vw, 11px);
+            font-size: clamp(7px, 1vw, 10px);
             outline: none;
         }
 
         .paste-btn {
-            padding: 0 5px;
+            padding: 0 4px;
             border-radius: 4px;
             background: rgba(255, 255, 255, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.4);
             color: white;
-            font-size: clamp(8px, 1vw, 10px);
+            font-size: clamp(7px, 0.9vw, 9px);
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
@@ -237,14 +237,14 @@ HTML_TEMPLATE = """
 
         .dl-btn {
             width: 100%;
-            padding: 5px 2px;
+            padding: 4px 1px;
             border-radius: 4px;
             border: none;
             color: white;
-            font-size: clamp(9px, 1.2vw, 12px);
+            font-size: clamp(8px, 1.1vw, 11px);
             font-weight: 700;
             cursor: pointer;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -258,10 +258,10 @@ HTML_TEMPLATE = """
         .progress-container {
             width: 100%;
             background: rgba(0, 0, 0, 0.4);
-            border-radius: 3px;
+            border-radius: 2px;
             overflow: hidden;
-            height: 4px;
-            margin-bottom: 3px;
+            height: 3px;
+            margin-bottom: 2px;
             display: none;
         }
 
@@ -276,9 +276,9 @@ HTML_TEMPLATE = """
             display: flex;
             justify-content: space-between;
             width: 100%;
-            font-size: clamp(7px, 0.9vw, 9px);
+            font-size: clamp(6px, 0.8vw, 8px);
             color: #cbd5e1;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
         }
 
         .result-box {
@@ -286,20 +286,20 @@ HTML_TEMPLATE = """
             display: flex;
             flex-direction: column;
             gap: 2px;
-            max-height: 75px;
+            max-height: 60px;
             overflow-y: auto;
         }
 
         .save-file-link {
             display: block;
             width: 100%;
-            padding: 4px 2px;
-            border-radius: 4px;
-            background: rgba(16, 185, 129, 0.45);
+            padding: 3px 2px;
+            border-radius: 3px;
+            background: rgba(16, 185, 129, 0.5);
             border: 1px solid #10b981;
             color: white;
             text-decoration: none;
-            font-size: clamp(8px, 1vw, 10px);
+            font-size: clamp(7px, 0.9vw, 9px);
             font-weight: 600;
             text-align: center;
         }
