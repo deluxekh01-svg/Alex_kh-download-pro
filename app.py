@@ -139,7 +139,6 @@ HTML_TEMPLATE = """
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
-        /* កុំព្យូទ័របង្ហាញ 3 ជួរផ្ដេក | ទូរស័ព្ទដៃបង្ហាញចុះក្រោម (Column) មិនបាំងគ្នា */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -513,12 +512,14 @@ def download_worker(task_id, url, platform):
                         file_list.append({"type": "video", "filepath": fpath})
         else:
             out_tmpl = os.path.join(DOWNLOAD_FOLDER, f"{task_id}_%(id)s.%(ext)s")
+            # កែសម្រួល format ឱ្យទាញយកវីដេអូដែលមានស្រាប់ជាស្រេច (Combined format) ដោយមិនបាច់ត្រូវការ ffmpeg មកច្របាច់បញ្ចូលគ្នា
             ydl_opts = {
-                'format': 'best[ext=mp4]/best',
+                'format': 'best[ext=mp4]/best[height<=720]/best',
                 'outtmpl': out_tmpl,
                 'quiet': True,
                 'no_warnings': True,
-                'geo_bypass': True
+                'geo_bypass': True,
+                'socket_timeout': 30
             }
             with YoutubeDL(ydl_opts) as ydl:
                 info = ydl.extract_info(url, download=True)
@@ -532,7 +533,7 @@ def download_worker(task_id, url, platform):
             tasks[task_id]["message"] = "ទាញយកជោគជ័យ!"
         else:
             raise Exception("No files")
-    except Exception:
+    except Exception as e:
         tasks[task_id]["status"] = "error"
         tasks[task_id]["message"] = "បរាជ័យ"
 
