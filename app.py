@@ -41,7 +41,8 @@ HTML_TEMPLATE = """
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 16px 14px 40px 14px;
+            justify-content: flex-start;
+            padding: 12px 14px 40px 14px;
             position: relative;
         }
 
@@ -117,28 +118,28 @@ HTML_TEMPLATE = """
 
         .header {
             text-align: center;
-            margin: 15px 0 20px 0;
+            margin: 10px 0 12px 0;
             z-index: 10;
         }
 
         .header h1 {
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 700;
             text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .header p {
-            font-size: 13px;
+            font-size: 12px;
             color: #cbd5e1;
             background: rgba(0, 0, 0, 0.5);
-            padding: 5px 14px;
-            border-radius: 15px;
+            padding: 4px 12px;
+            border-radius: 12px;
             display: inline-block;
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
-        /* ຈັດតម្រៀបកាតទាំង 3 ឱ្យធំទូលាយ មិនតូច មិនបាំង (Responsive Grid) */
+        /* កុំព្យូទ័របង្ហាញ 3 ជួរផ្ដេក | ទូរស័ព្ទដៃបង្ហាញចុះក្រោម (Column) មិនបាំងគ្នា */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -148,11 +149,11 @@ HTML_TEMPLATE = """
             z-index: 10;
         }
 
-        @media (max-width: 850px) {
+        @media (max-width: 900px) {
             .cards-grid {
                 grid-template-columns: 1fr;
-                max-width: 420px;
-                gap: 14px;
+                max-width: 440px;
+                gap: 12px;
             }
         }
 
@@ -162,7 +163,7 @@ HTML_TEMPLATE = """
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             border-radius: 16px;
-            padding: 20px 16px;
+            padding: 16px 14px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -188,20 +189,20 @@ HTML_TEMPLATE = """
             align-items: center;
             justify-content: center;
             gap: 8px;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
         }
 
         .icon-badge {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
             flex-shrink: 0;
         }
@@ -214,7 +215,7 @@ HTML_TEMPLATE = """
             display: flex;
             width: 100%;
             gap: 6px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .input-group input {
@@ -243,14 +244,14 @@ HTML_TEMPLATE = """
 
         .dl-btn {
             width: 100%;
-            padding: 11px;
+            padding: 10px;
             border-radius: 8px;
             border: none;
             color: white;
             font-size: 14px;
             font-weight: 700;
             cursor: pointer;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .btn-tiktok { background: linear-gradient(135deg, #06b6d4, #8b5cf6); }
